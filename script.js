@@ -4,6 +4,35 @@
   const WHATSAPP_NUMBER = '593998874632';
 
   /* ------------------------------------------------------------------------
+     0. GA4 Analytics Event Helper
+     ------------------------------------------------------------------------ */
+  const trackEvent = (eventName, params = {}) => {
+    try {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params);
+      } else {
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: eventName, ...params });
+      }
+    } catch (_) {
+      // Never break UX if analytics is blocked
+    }
+  };
+
+  // Track every WhatsApp click across navbar drawer, sticky bar, trial section, footer & confirmation
+  document.querySelectorAll('[data-track-whatsapp]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const location = link.getAttribute('data-track-whatsapp') || 'unknown';
+      const disciplineEl = document.getElementById('disciplina');
+      trackEvent('whatsapp_click', {
+        event_category: 'conversion',
+        event_label: location,
+        discipline: disciplineEl ? disciplineEl.value : '',
+      });
+    });
+  });
+
+  /* ------------------------------------------------------------------------
      1. Fixed Navbar Scroll State
      ------------------------------------------------------------------------ */
   const navbar = document.getElementById('navbar');
@@ -124,7 +153,75 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Pre-select Discipline from Discipline Cards
+     4. Accessible Testimonials Carousel (Buttons, Dots, Keyboard & Swipe)
+     ------------------------------------------------------------------------ */
+  const carousel = document.getElementById('testimonials-carousel');
+  const carouselTrack = document.getElementById('carousel-track');
+  const prevBtn = document.getElementById('carousel-prev');
+  const nextBtn = document.getElementById('carousel-next');
+  const counterEl = document.getElementById('carousel-counter');
+
+  if (carousel && carouselTrack) {
+    const slides = Array.from(carouselTrack.children);
+    const dots = Array.from(carousel.querySelectorAll('.carousel__dot'));
+    const totalSlides = slides.length;
+    let activeIndex = 0;
+    let touchStartX = 0;
+
+    const goToSlide = (index) => {
+      activeIndex = (index + totalSlides) % totalSlides;
+      carouselTrack.style.transform = `translateX(-${activeIndex * 100}%)`;
+
+      dots.forEach((dot, idx) => {
+        const isActive = idx === activeIndex;
+        dot.classList.toggle('is-active', isActive);
+        dot.setAttribute('aria-selected', String(isActive));
+      });
+
+      if (counterEl) {
+        const current = String(activeIndex + 1).padStart(2, '0');
+        const total = String(totalSlides).padStart(2, '0');
+        counterEl.textContent = `${current} / ${total}`;
+      }
+    };
+
+    if (prevBtn) prevBtn.addEventListener('click', () => goToSlide(activeIndex - 1));
+    if (nextBtn) nextBtn.addEventListener('click', () => goToSlide(activeIndex + 1));
+
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.getAttribute('data-slide'));
+        if (!Number.isNaN(idx)) goToSlide(idx);
+      });
+    });
+
+    carousel.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') goToSlide(activeIndex - 1);
+      if (event.key === 'ArrowRight') goToSlide(activeIndex + 1);
+    });
+
+    carouselTrack.addEventListener(
+      'touchstart',
+      (event) => {
+        touchStartX = event.changedTouches[0].clientX;
+      },
+      { passive: true }
+    );
+
+    carouselTrack.addEventListener(
+      'touchend',
+      (event) => {
+        const deltaX = event.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(deltaX) > 40) {
+          goToSlide(deltaX > 0 ? activeIndex - 1 : activeIndex + 1);
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Pre-select Discipline from Discipline Cards
      ------------------------------------------------------------------------ */
   const disciplineSelect = document.getElementById('disciplina');
   const nameInput = document.getElementById('nombre');
@@ -142,7 +239,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     5. Trial Class Form Validation (blur + submit), Loading State & WhatsApp
+     6. Trial Class Form Validation (blur + submit), Loading State & WhatsApp
      ------------------------------------------------------------------------ */
   const trialForm = document.getElementById('trial-form');
   const phoneInput = document.getElementById('telefono');
@@ -187,7 +284,6 @@
     return true;
   };
 
-  // Validate only on blur (never on initial page load) and clear live once fixed
   if (nameInput) {
     nameInput.addEventListener('blur', validateNombre);
     nameInput.addEventListener('input', () => {
@@ -234,7 +330,6 @@
       }
 
       const nombre = nameInput.value.trim();
-      const telefono = phoneInput.value.trim();
       const disciplina = disciplineSelect.value;
       const horario = scheduleSelect.value;
 
@@ -244,6 +339,15 @@
         `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(whatsappMessage)}`;
 
       setLoadingState(true);
+
+      // Fire GA4 conversion event
+      trackEvent('generate_lead', {
+        event_category: 'conversion',
+        event_label: disciplina,
+        discipline: disciplina,
+        schedule: horario,
+        form_id: 'trial-form',
+      });
 
       window.setTimeout(() => {
         setLoadingState(false);
@@ -285,7 +389,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     6. Current Year in Footer
+     7. Current Year in Footer
      ------------------------------------------------------------------------ */
   const yearEl = document.getElementById('current-year');
   if (yearEl) {
