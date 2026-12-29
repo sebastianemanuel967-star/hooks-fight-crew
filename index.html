@@ -76,31 +76,15 @@
       "sport": ["Muay Thai", "Brazilian Jiu-Jitsu", "Wrestling", "Boxing"],
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Dirección de la academia (ver mapa)",
         "addressLocality": "Ecuador",
         "addressCountry": "EC"
       },
       "sameAs": [
         "https://www.instagram.com/hooks_fightcrew/",
         "https://www.facebook.com/profile.php?id=100063693724383"
-      ],
-      "openingHoursSpecification": [
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "07:00",
-          "closes": "10:00"
-        },
-        {
-          "@type": "OpeningHoursSpecification",
-          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-          "opens": "17:00",
-          "closes": "21:00"
-        }
       ]
     }
   </script>
-  <!-- TODO (JSON-LD): Actualizar streetAddress, addressLocality (ciudad exacta) y añadir TikTok en sameAs cuando esté activo -->
 </head>
 <body>
   <!-- Skip Navigation Link (Accessibility) -->
@@ -155,9 +139,6 @@
       <nav class="navbar__nav" aria-label="Navegación principal">
         <ul class="navbar__list">
           <li><a href="#disciplinas" class="navbar__link">Disciplinas</a></li>
-          <li><a href="#horarios" class="navbar__link">Horarios</a></li>
-          <li><a href="#entrenadores" class="navbar__link">Entrenadores</a></li>
-          <li><a href="#testimonios" class="navbar__link">Reseñas</a></li>
           <li><a href="#contacto" class="navbar__link">Ubicación</a></li>
         </ul>
       </nav>
@@ -191,9 +172,6 @@
         <ul class="mobile-menu__list">
           <li><a href="#inicio" class="mobile-menu__link">Inicio</a></li>
           <li><a href="#disciplinas" class="mobile-menu__link">Disciplinas</a></li>
-          <li><a href="#horarios" class="mobile-menu__link">Horarios</a></li>
-          <li><a href="#entrenadores" class="mobile-menu__link">Entrenadores</a></li>
-          <li><a href="#testimonios" class="mobile-menu__link">Reseñas</a></li>
           <li><a href="#contacto" class="mobile-menu__link">Ubicación</a></li>
         </ul>
       </nav>
@@ -532,409 +510,28 @@
             </div>
           </article>
         </div>
-      </div>
-    </section>
-
-    <!-- 5. NUEVA SECCIÓN: HORARIOS -->
-    <section class="schedule section section--bordered" id="horarios" aria-labelledby="schedule-heading">
-      <div class="container">
-        <header class="section-header reveal">
-          <div class="section-kicker">
-            <span>02 / HORARIOS</span>
-            <span class="star-divider__line star-divider__line--short" aria-hidden="true"></span>
-            <svg class="star-divider__icon" width="11" height="11" aria-hidden="true"><use href="#icon-star"></use></svg>
-            <span class="star-divider__line star-divider__line--short" aria-hidden="true"></span>
-            <span>LUNES A VIERNES</span>
-          </div>
-          <div class="section-header__grid">
-            <h2 class="section-title" id="schedule-heading">
-              Horarios de<br>entrenamiento
-            </h2>
-            <p class="section-lead">
-              Tres bloques diarios de lunes a viernes: matutino (07:00 – 10:00), tarde (17:00 – 19:00) y noche (19:00 – 21:00). Todos los viernes son día oficial de sparring.
-            </p>
-          </div>
-        </header>
-
-        <!-- TODO: Reemplazar la distribución de disciplinas por hora con tu parrilla exacta semanal -->
-        <div class="schedule__grid" role="region" aria-label="Parrilla semanal de clases">
-          <!-- Lunes -->
-          <article class="schedule-day reveal">
-            <header class="schedule-day__header">
-              <h3 class="schedule-day__title">Lunes</h3>
-              <span class="schedule-day__code" aria-hidden="true">01</span>
-            </header>
-            <ul class="schedule-day__list">
-              <li class="schedule-slot">
-                <span class="schedule-slot__time">07:00 – 10:00</span>
-                <span class="schedule-slot__name">Box &amp; Muay Thai</span>
-                <span class="schedule-slot__tag">Matutino · Todos</span>
-              </li>
-              <li class="schedule-slot">
-                <span class="schedule-slot__time">17:00 – 19:00</span>
-                <span class="schedule-slot__name">Muay Thai</span>
-                <span class="schedule-slot__tag">Tarde · Todos</span>
-              </li>
-              <li class="schedule-slot">
-                <span class="schedule-slot__time">19:00 – 21:00</span>
-                <span class="schedule-slot__name">Jiu Jitsu</span>
-                <span class="schedule-slot__tag">Noche · Todos</span>
-              </li>
-            </ul>
-          </article>
-
-          <!-- Martes -->
-          <article class="schedule-day reveal">
-            <header class="schedule-day__header">
-              <h3 class="schedule-day__title">Martes</h3>
-              <span class="schedule-day__code" aria-hidden="true">02</span>
-            </header>
-            <ul class="schedule-day__list">
-              <li class="schedule-slot">
-                <span class="schedule-slot__time">07:00 – 10:00</span>
-                <span class="schedule-slot__name">Wrestling &amp; Box</span>
-                <span class="schedule-slot__tag">Matutino · Todos</span>
-              </li>
-              <li class="schedule-slot">
-                <span class="schedule-slot__time">17:00 – 19:00</span>
-                <span class="schedule-slot__name">Box</span>
-                <span class="schedule-slot__tag">Tarde · Todos</span>
-              </li>
-              <li class="schedule-slot">
-                <span class="schedule-slot__time">19:00 – 21:00</span>
-                <span class="schedule-slot__name">Wrestling</span>
-                <span class="schedule-slot__tag">Noche · Intermedio</span>
-              </li>
-            </ul>
-          </article>
-
-          <!-- Miércoles -->
-          <article class="schedule-day reveal">
-            <header class="schedule-day__header">
-              <h3 class="schedule-day__title">Miércoles</h3>
-              <span class="schedule-day__code" aria-hidden="true">03</span>
-            </header>
-            <ul class="schedule-day__list">
-              <li class="schedule-slot">
-                <span class="schedule-slot__time">07:00 – 10:00</span>
-                <span class="schedule-slot__name">Muay Thai &amp; Box</span>
-                <span class="schedule-slot__tag">Matutino · Todos</span>
-              </li>
-              <li class="schedule-slot">
-                <span class="schedule-slot__time">17:00 – 19:00</span>
-                <span class="schedule-slot__name">Muay Thai</span>
-                <span class="schedule-slot__tag">Tarde · Todos</span>
-              </li>
-              <li class="schedule-slot">
-                <span class="schedule-slot__time">19:00 – 21:00</span>
-                <span class="schedule-slot__name">Jiu Jitsu</span>
-                <span class="schedule-slot__tag">Noche · Todos</span>
-              </li>
-            </ul>
-          </article>
-
-          <!-- Jueves -->
-          <article class="schedule-day reveal">
-            <header class="schedule-day__header">
-              <h3 class="schedule-day__title">Jueves</h3>
-              <span class="schedule-day__code" aria-hidden="true">04</span>
-            </header>
-            <ul class="schedule-day__list">
-              <li class="schedule-slot">
-                <span class="schedule-slot__time">07:00 – 10:00</span>
-                <span class="schedule-slot__name">Wrestling &amp; Box</span>
-                <span class="schedule-slot__tag">Matutino · Todos</span>
-              </li>
-              <li class="schedule-slot">
-                <span class="schedule-slot__time">17:00 – 19:00</span>
-                <span class="schedule-slot__name">Box</span>
-                <span class="schedule-slot__tag">Tarde · Todos</span>
-              </li>
-              <li class="schedule-slot">
-                <span class="schedule-slot__time">19:00 – 21:00</span>
-                <span class="schedule-slot__name">Wrestling</span>
-                <span class="schedule-slot__tag">Noche · Avanzado</span>
-              </li>
-            </ul>
-          </article>
-
-          <!-- Viernes (Día de Sparring) -->
-          <article class="schedule-day schedule-day--featured reveal">
-            <header class="schedule-day__header">
-              <h3 class="schedule-day__title">Viernes</h3>
-              <svg width="13" height="13" aria-hidden="true"><use href="#icon-star"></use></svg>
-            </header>
-            <ul class="schedule-day__list">
-              <li class="schedule-slot">
-                <span class="schedule-slot__time">07:00 – 10:00</span>
-                <span class="schedule-slot__name">Sparring Matutino</span>
-                <span class="schedule-slot__tag">Técnico · Controlado</span>
-              </li>
-              <li class="schedule-slot">
-                <span class="schedule-slot__time">17:00 – 19:00</span>
-                <span class="schedule-slot__name">Sparring Striking</span>
-                <span class="schedule-slot__tag">Muay Thai &amp; Box</span>
-              </li>
-              <li class="schedule-slot">
-                <span class="schedule-slot__time">19:00 – 21:00</span>
-                <span class="schedule-slot__name">Día de Sparring</span>
-                <span class="schedule-slot__tag">Todas las disciplinas</span>
-              </li>
-            </ul>
-          </article>
-        </div>
-
-        <p class="schedule__note reveal">
-          <svg width="11" height="11" aria-hidden="true"><use href="#icon-star"></use></svg>
-          <span>Los horarios específicos por disciplina se asignan según tu nivel en la clase de prueba. Escríbenos por WhatsApp para confirmar tu bloque ideal.</span>
-        </p>
-      </div>
-    </section>
-
-    <!-- 6. NUEVA SECCIÓN: ENTRENADORES -->
-    <section class="coaches section section--bordered" id="entrenadores" aria-labelledby="coaches-heading">
-      <div class="container">
-        <header class="section-header reveal">
-          <div class="section-kicker">
-            <span>03 / EQUIPO TÉCNICO</span>
-            <span class="star-divider__line star-divider__line--short" aria-hidden="true"></span>
-            <svg class="star-divider__icon" width="11" height="11" aria-hidden="true"><use href="#icon-star"></use></svg>
-            <span class="star-divider__line star-divider__line--short" aria-hidden="true"></span>
-            <span>EXPERIENCIA REAL</span>
-          </div>
-          <div class="section-header__grid">
-            <h2 class="section-title" id="coaches-heading">
-              Entrenadores<br>de combate
-            </h2>
-            <p class="section-lead">
-              Aprende directamente de peleadores y coaches activos con trayectoria en competencia. Corrección técnica constante, cero improvisación.
-            </p>
-          </div>
-        </header>
-
-        <!-- TODO: Reemplazar fotos (coach-1, coach-2, coach-3), nombres, especialidades y logros por los de tus entrenadores reales -->
-        <div class="coaches__grid">
-          <!-- Entrenador 01 -->
-          <article class="coach-card reveal">
-            <figure class="coach-card__media">
+        <!-- Equipo: se abre al pulsar el botón -->
+        <details class="team reveal" id="equipo">
+          <summary class="btn btn--ghost team__toggle">
+            <span>Conoce al equipo</span>
+            <span class="team__icon" aria-hidden="true"></span>
+          </summary>
+          <div class="team__panel">
+            <figure class="team__media">
               <picture>
-                <source srcset="assets/images/coach-1.avif" type="image/avif">
-                <source srcset="assets/images/coach-1.webp" type="image/webp">
-                <img
-                  src="assets/images/coach-1.jpg"
-                  alt="Retrato en blanco y negro del Head Coach de Muay Thai y Striking de HOOKS FIGHT CREW"
-                  width="900"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                  class="coach-card__img"
-                >
+                <source srcset="assets/images/hero.avif" type="image/avif">
+                <source srcset="assets/images/hero.webp" type="image/webp">
+                <img src="assets/images/hero.jpg?v=3" alt="Equipo de HOOKS FIGHT CREW sobre el tatami" width="1440" height="1080" loading="lazy" decoding="async">
               </picture>
             </figure>
-            <div class="coach-card__body">
-              <p class="coach-card__role">MUAY THAI &middot; STRIKING</p>
-              <!-- TODO: Reemplazar nombre del Entrenador 1 -->
-              <h3 class="coach-card__name">Coach Principal</h3>
-              <!-- TODO: Reemplazar logros del Entrenador 1 -->
-              <ul class="coach-card__achievements">
-                <li>
-                  <svg width="9" height="9" aria-hidden="true"><use href="#icon-star"></use></svg>
-                  <span>Competidor profesional de Muay Thai y MMA</span>
-                </li>
-                <li>
-                  <svg width="9" height="9" aria-hidden="true"><use href="#icon-star"></use></svg>
-                  <span>+8 años formando atletas competitivos</span>
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Entrenador 02 -->
-          <article class="coach-card reveal">
-            <figure class="coach-card__media">
-              <picture>
-                <source srcset="assets/images/coach-2.avif" type="image/avif">
-                <source srcset="assets/images/coach-2.webp" type="image/webp">
-                <img
-                  src="assets/images/coach-2.jpg"
-                  alt="Retrato en blanco y negro del Coach de Jiu Jitsu y Wrestling de HOOKS FIGHT CREW"
-                  width="900"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                  class="coach-card__img"
-                >
-              </picture>
-            </figure>
-            <div class="coach-card__body">
-              <p class="coach-card__role">JIU JITSU &middot; WRESTLING</p>
-              <!-- TODO: Reemplazar nombre del Entrenador 2 -->
-              <h3 class="coach-card__name">Coach de Grappling</h3>
-              <!-- TODO: Reemplazar logros del Entrenador 2 -->
-              <ul class="coach-card__achievements">
-                <li>
-                  <svg width="9" height="9" aria-hidden="true"><use href="#icon-star"></use></svg>
-                  <span>Medallista nacional de Jiu Jitsu No-Gi y Lucha</span>
-                </li>
-                <li>
-                  <svg width="9" height="9" aria-hidden="true"><use href="#icon-star"></use></svg>
-                  <span>Especialista en derribos y control en jaula</span>
-                </li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Entrenador 03 -->
-          <article class="coach-card reveal">
-            <figure class="coach-card__media">
-              <picture>
-                <source srcset="assets/images/coach-3.avif" type="image/avif">
-                <source srcset="assets/images/coach-3.webp" type="image/webp">
-                <img
-                  src="assets/images/coach-3.jpg"
-                  alt="Retrato en blanco y negro del Coach de Box y Preparación Física de HOOKS FIGHT CREW"
-                  width="900"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                  class="coach-card__img"
-                >
-              </picture>
-            </figure>
-            <div class="coach-card__body">
-              <p class="coach-card__role">BOX &middot; ACONDICIONAMIENTO</p>
-              <!-- TODO: Reemplazar nombre del Entrenador 3 -->
-              <h3 class="coach-card__name">Coach de Boxeo</h3>
-              <!-- TODO: Reemplazar logros del Entrenador 3 -->
-              <ul class="coach-card__achievements">
-                <li>
-                  <svg width="9" height="9" aria-hidden="true"><use href="#icon-star"></use></svg>
-                  <span>Entrenador certificado de boxeo olímpico y profesional</span>
-                </li>
-                <li>
-                  <svg width="9" height="9" aria-hidden="true"><use href="#icon-star"></use></svg>
-                  <span>Especialista en juego de pies y defensa cerrada</span>
-                </li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 7. NUEVA SECCIÓN: TESTIMONIOS / PRUEBA SOCIAL -->
-    <section class="testimonials section section--bordered" id="testimonios" aria-labelledby="testimonials-heading">
-      <div class="container">
-        <header class="section-header reveal">
-          <div class="section-kicker">
-            <span>04 / COMUNIDAD</span>
-            <span class="star-divider__line star-divider__line--short" aria-hidden="true"></span>
-            <svg class="star-divider__icon" width="11" height="11" aria-hidden="true"><use href="#icon-star"></use></svg>
-            <span class="star-divider__line star-divider__line--short" aria-hidden="true"></span>
-            <span>RESULTADOS REALES</span>
-          </div>
-          <div class="section-header__grid">
-            <h2 class="section-title" id="testimonials-heading">
-              Lo que dicen<br>en el tatami
-            </h2>
-            <p class="section-lead">
-              Disciplina, respeto y progreso medible desde la primera semana. Conoce la experiencia de quienes entrenan en HOOKS FIGHT CREW.
-            </p>
-          </div>
-        </header>
-
-        <!-- TODO: Reemplazar los 3 testimonios por reseñas reales de alumnos de Google Maps -->
-        <div class="carousel reveal" id="testimonials-carousel" role="region" aria-roledescription="carrusel" aria-label="Testimonios de alumnos">
-          <div class="carousel__viewport">
-            <div class="carousel__track" id="carousel-track">
-              <!-- Testimonio 1 -->
-              <article class="testimonial-card" role="group" aria-roledescription="diapositiva" aria-label="1 de 3">
-                <div class="testimonial-card__stars" aria-label="Calificación: 5 de 5 estrellas">
-                  <svg width="14" height="14" aria-hidden="true"><use href="#icon-star"></use></svg>
-                  <svg width="14" height="14" aria-hidden="true"><use href="#icon-star"></use></svg>
-                  <svg width="14" height="14" aria-hidden="true"><use href="#icon-star"></use></svg>
-                  <svg width="14" height="14" aria-hidden="true"><use href="#icon-star"></use></svg>
-                  <svg width="14" height="14" aria-hidden="true"><use href="#icon-star"></use></svg>
-                </div>
-                <blockquote class="testimonial-card__quote">
-                  &ldquo;Llegué sin experiencia previa y desde el primer día el ambiente fue serio, técnico y respetuoso. En tres meses mi condición física y mi técnica de Muay Thai cambiaron por completo.&rdquo;
-                </blockquote>
-                <footer class="testimonial-card__author">
-                  <span class="testimonial-card__name">Andrés M.</span>
-                  <span class="testimonial-card__meta">Muay Thai &middot; 8 meses entrenando</span>
-                </footer>
-              </article>
-
-              <!-- Testimonio 2 -->
-              <article class="testimonial-card" role="group" aria-roledescription="diapositiva" aria-label="2 de 3">
-                <div class="testimonial-card__stars" aria-label="Calificación: 5 de 5 estrellas">
-                  <svg width="14" height="14" aria-hidden="true"><use href="#icon-star"></use></svg>
-                  <svg width="14" height="14" aria-hidden="true"><use href="#icon-star"></use></svg>
-                  <svg width="14" height="14" aria-hidden="true"><use href="#icon-star"></use></svg>
-                  <svg width="14" height="14" aria-hidden="true"><use href="#icon-star"></use></svg>
-                  <svg width="14" height="14" aria-hidden="true"><use href="#icon-star"></use></svg>
-                </div>
-                <blockquote class="testimonial-card__quote">
-                  &ldquo;El nivel de Jiu Jitsu y Wrestling es brutal. Los coaches corrigen cada detalle y los viernes de sparring te obligan a evolucionar de verdad, siempre cuidando al compañero.&rdquo;
-                </blockquote>
-                <footer class="testimonial-card__author">
-                  <span class="testimonial-card__name">Diego R.</span>
-                  <span class="testimonial-card__meta">Jiu Jitsu &amp; Wrestling &middot; 1 año</span>
-                </footer>
-              </article>
-
-              <!-- Testimonio 3 -->
-              <article class="testimonial-card" role="group" aria-roledescription="diapositiva" aria-label="3 de 3">
-                <div class="testimonial-card__stars" aria-label="Calificación: 5 de 5 estrellas">
-                  <svg width="14" height="14" aria-hidden="true"><use href="#icon-star"></use></svg>
-                  <svg width="14" height="14" aria-hidden="true"><use href="#icon-star"></use></svg>
-                  <svg width="14" height="14" aria-hidden="true"><use href="#icon-star"></use></svg>
-                  <svg width="14" height="14" aria-hidden="true"><use href="#icon-star"></use></svg>
-                  <svg width="14" height="14" aria-hidden="true"><use href="#icon-star"></use></svg>
-                </div>
-                <blockquote class="testimonial-card__quote">
-                  &ldquo;Aquí no vienes a perder el tiempo. Entrenamiento real de boxeo, grupos exigentes y horarios flexibles en la mañana y noche que se adaptan perfecto al trabajo.&rdquo;
-                </blockquote>
-                <footer class="testimonial-card__author">
-                  <span class="testimonial-card__name">Camila V.</span>
-                  <span class="testimonial-card__meta">Box &middot; 6 meses entrenando</span>
-                </footer>
-              </article>
+            <div class="team__text">
+              <p class="team__lead">Coaches activos de Muay Thai, Jiu Jitsu, Wrestling y Box.</p>
+              <p>En tu clase de prueba conoces a tu coach y te asignamos el grupo acorde a tu nivel.</p>
+              <!-- TODO: cuando tengas nombres, fotos y logros reales, añade aquí las tarjetas de coaches -->
+              <a href="#clase-de-prueba" class="btn btn--primary">Reservar clase de prueba</a>
             </div>
           </div>
-
-          <div class="carousel__controls">
-            <div class="carousel__nav">
-              <button type="button" class="carousel__btn" id="carousel-prev" aria-label="Testimonio anterior">
-                <svg width="16" height="16" aria-hidden="true"><use href="#icon-arrow-left"></use></svg>
-              </button>
-              <button type="button" class="carousel__btn" id="carousel-next" aria-label="Siguiente testimonio">
-                <svg width="16" height="16" aria-hidden="true"><use href="#icon-arrow"></use></svg>
-              </button>
-              <span class="carousel__counter" id="carousel-counter" aria-live="polite">01 / 03</span>
-            </div>
-
-            <div class="carousel__dots" role="tablist" aria-label="Seleccionar testimonio">
-              <button type="button" class="carousel__dot is-active" role="tab" aria-selected="true" aria-label="Ver testimonio 1" data-slide="0"></button>
-              <button type="button" class="carousel__dot" role="tab" aria-selected="false" aria-label="Ver testimonio 2" data-slide="1"></button>
-              <button type="button" class="carousel__dot" role="tab" aria-selected="false" aria-label="Ver testimonio 3" data-slide="2"></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="testimonials__footer reveal">
-          <!-- TODO: Reemplazar href por el enlace directo a tu perfil de reseñas de Google si tienes un link específico -->
-          <a
-            href="https://maps.app.goo.gl/FHoBUazHuvHCiKcM7"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="testimonials__google-link"
-          >
-            <svg width="12" height="12" aria-hidden="true"><use href="#icon-star"></use></svg>
-            <span>Ver reseñas en Google Maps</span>
-            <svg width="15" height="15" aria-hidden="true"><use href="#icon-arrow"></use></svg>
-          </a>
-        </div>
+        </details>
       </div>
     </section>
 
@@ -945,7 +542,7 @@
           <!-- Columna Izquierda: Propuesta + WhatsApp -->
           <div class="trial__info reveal">
             <div class="section-kicker section-kicker--dark">
-              <span>05 / PRIMERA SESIÓN</span>
+              <span>02 / PRIMERA SESIÓN</span>
               <span class="star-divider__line star-divider__line--short" aria-hidden="true"></span>
               <svg class="star-divider__icon" width="11" height="11" aria-hidden="true"><use href="#icon-star"></use></svg>
               <span class="star-divider__line star-divider__line--short" aria-hidden="true"></span>
@@ -1113,9 +710,7 @@
           <div class="footer__col">
             <h2 class="footer__heading">Dirección &amp; Contacto</h2>
             <address class="footer__address">
-              <!-- TODO: Reemplazar con tu dirección exacta (calle principal, número, referencia y ciudad) -->
               <p>HOOKS FIGHT CREW</p>
-              <p class="footer__street">Dirección completa por confirmar · Ecuador</p>
               <p class="footer__contact-item">
                 <a href="tel:+593998874632">+593 99 887 4632</a>
               </p>
@@ -1133,29 +728,6 @@
             </address>
           </div>
 
-          <!-- Horarios de atención -->
-          <div class="footer__col">
-            <h2 class="footer__heading">Horarios de atención</h2>
-            <dl class="footer__schedule">
-              <div class="footer__schedule-row">
-                <dt>Matutino</dt>
-                <dd>07:00 – 10:00</dd>
-              </div>
-              <div class="footer__schedule-row">
-                <dt>Tarde</dt>
-                <dd>17:00 – 19:00</dd>
-              </div>
-              <div class="footer__schedule-row">
-                <dt>Noche</dt>
-                <dd>19:00 – 21:00</dd>
-              </div>
-              <div class="footer__schedule-row footer__schedule-row--highlight">
-                <dt>Viernes</dt>
-                <dd>Día de Sparring</dd>
-              </div>
-            </dl>
-          </div>
-
           <!-- Redes sociales con íconos -->
           <div class="footer__col">
             <h2 class="footer__heading">Redes</h2>
@@ -1168,16 +740,6 @@
                   </span>
                   <svg width="13" height="13" aria-hidden="true"><use href="#icon-arrow"></use></svg>
                 </a>
-              </li>
-              <li>
-                <!-- TODO: Convertir en enlace <a> cuando tengas tu cuenta de TikTok activa -->
-                <span class="footer__link-soon" aria-label="TikTok próximamente">
-                  <span class="footer__social-label">
-                    <svg width="16" height="16" aria-hidden="true"><use href="#icon-tiktok"></use></svg>
-                    <span>TikTok</span>
-                  </span>
-                  <span class="footer__soon-badge">Pronto</span>
-                </span>
               </li>
               <li>
                 <a href="https://www.facebook.com/profile.php?id=100063693724383" target="_blank" rel="noopener noreferrer">

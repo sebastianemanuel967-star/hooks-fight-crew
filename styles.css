@@ -2023,7 +2023,7 @@ ol {
   }
 
   .footer__grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 3rem;
   }
 
@@ -2066,4 +2066,112 @@ ol {
   *::after {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* ==========================================================================
+   Equipo (se abre al pulsar el botón)
+   ========================================================================== */
+.team {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+  border-top: 1px solid var(--border);
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.team__toggle {
+  width: 100%;
+  justify-content: space-between;
+  list-style: none;
+  cursor: pointer;
+}
+
+.team__toggle::-webkit-details-marker {
+  display: none;
+}
+
+.team__icon {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex: none;
+}
+
+.team__icon::before,
+.team__icon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  background: currentColor;
+  transition: transform 0.3s ease;
+}
+
+.team__icon::before {
+  width: 14px;
+  height: 1.5px;
+}
+
+.team__icon::after {
+  width: 1.5px;
+  height: 14px;
+}
+
+.team[open] .team__icon::after {
+  transform: scaleY(0);
+}
+
+.team__panel {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  animation: team-open 0.35s ease both;
+}
+
+.team__media {
+  margin: 0;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.team__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.team__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  color: var(--text-secondary);
+}
+
+.team__lead {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 5vw, 2.25rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+@keyframes team-open {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 900px) {
+  .team__toggle {
+    width: auto;
+    min-width: 320px;
+    gap: 2rem;
+  }
+  .team__panel {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .team__panel { animation: none; }
 }
