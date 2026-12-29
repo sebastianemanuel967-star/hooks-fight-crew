@@ -1,0 +1,7 @@
+# Editorial backup images (local only)
+assets/images/backup-editorial/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log
